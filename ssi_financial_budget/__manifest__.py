@@ -4,7 +4,7 @@
 
 {
     "name": "Financial Budget",
-    "version": "14.0.3.2.0",
+    "version": "14.0.3.2.1",
     "category": "Accounting",
     "website": "https://simetri-sinergi.id",
     "author": "OpenSynergy Indonesia, PT. Simetri Sinergi Indonesia",
