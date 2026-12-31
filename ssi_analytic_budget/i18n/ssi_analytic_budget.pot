@@ -120,11 +120,13 @@ msgstr ""
 
 #. module: ssi_analytic_budget
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_budget__message_needaction
+#: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_fund_source__message_needaction
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_type__message_needaction
 msgid "Action Needed"
 msgstr ""
 
 #. module: ssi_analytic_budget
+#: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_fund_source__active
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_type__active
 msgid "Active"
 msgstr ""
@@ -146,24 +148,28 @@ msgstr ""
 
 #. module: ssi_analytic_budget
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_budget__activity_ids
+#: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_fund_source__activity_ids
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_type__activity_ids
 msgid "Activities"
 msgstr ""
 
 #. module: ssi_analytic_budget
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_budget__activity_exception_decoration
+#: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_fund_source__activity_exception_decoration
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_type__activity_exception_decoration
 msgid "Activity Exception Decoration"
 msgstr ""
 
 #. module: ssi_analytic_budget
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_budget__activity_state
+#: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_fund_source__activity_state
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_type__activity_state
 msgid "Activity State"
 msgstr ""
 
 #. module: ssi_analytic_budget
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_budget__activity_type_icon
+#: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_fund_source__activity_type_icon
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_type__activity_type_icon
 msgid "Activity Type Icon"
 msgstr ""
@@ -286,16 +292,6 @@ msgid "Analytic Budget - Related Attachment"
 msgstr ""
 
 #. module: ssi_analytic_budget
-#: model:ir.model.fields,field_description:ssi_analytic_budget.field_res_config_settings__module_ssi_analytic_budget_state_change_constrains
-msgid "Analytic Budget - State Change Constrains"
-msgstr ""
-
-#. module: ssi_analytic_budget
-#: model:ir.model.fields,field_description:ssi_analytic_budget.field_res_config_settings__module_ssi_analytic_budget_status_check
-msgid "Analytic Budget - Status Check"
-msgstr ""
-
-#. module: ssi_analytic_budget
 #: model:ir.model,name:ssi_analytic_budget.model_analytic_budget_realization_budgeted
 msgid "Analytic Budget Budgeted Realization"
 msgstr ""
@@ -402,6 +398,7 @@ msgstr ""
 
 #. module: ssi_analytic_budget
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_budget__message_attachment_count
+#: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_fund_source__message_attachment_count
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_type__message_attachment_count
 msgid "Attachment Count"
 msgstr ""
@@ -533,6 +530,7 @@ msgid "Child Budgets"
 msgstr ""
 
 #. module: ssi_analytic_budget
+#: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_fund_source__code
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_type__code
 msgid "Code"
 msgstr ""
@@ -617,6 +615,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_budget__create_uid
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_detail__create_uid
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_detail_multiplier__create_uid
+#: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_fund_source__create_uid
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_type__create_uid
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_type_account__create_uid
 msgid "Created by"
@@ -626,6 +625,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_budget__create_date
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_detail__create_date
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_detail_multiplier__create_date
+#: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_fund_source__create_date
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_type__create_date
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_type_account__create_date
 msgid "Created on"
@@ -697,6 +697,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_cost_summary_account__display_name
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_detail__display_name
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_detail_multiplier__display_name
+#: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_fund_source__display_name
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_realization__display_name
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_realization_budgeted__display_name
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_realization_unbudgeted__display_name
@@ -767,24 +768,28 @@ msgstr ""
 
 #. module: ssi_analytic_budget
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_budget__message_follower_ids
+#: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_fund_source__message_follower_ids
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_type__message_follower_ids
 msgid "Followers"
 msgstr ""
 
 #. module: ssi_analytic_budget
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_budget__message_channel_ids
+#: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_fund_source__message_channel_ids
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_type__message_channel_ids
 msgid "Followers (Channels)"
 msgstr ""
 
 #. module: ssi_analytic_budget
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_budget__message_partner_ids
+#: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_fund_source__message_partner_ids
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_type__message_partner_ids
 msgid "Followers (Partners)"
 msgstr ""
 
 #. module: ssi_analytic_budget
 #: model:ir.model.fields,help:ssi_analytic_budget.field_analytic_budget_budget__activity_type_icon
+#: model:ir.model.fields,help:ssi_analytic_budget.field_analytic_budget_fund_source__activity_type_icon
 #: model:ir.model.fields,help:ssi_analytic_budget.field_analytic_budget_type__activity_type_icon
 msgid "Font awesome icon e.g. fa-tasks"
 msgstr ""
@@ -797,12 +802,27 @@ msgid ""
 msgstr ""
 
 #. module: ssi_analytic_budget
+#: model:ir.model,name:ssi_analytic_budget.model_analytic_budget_fund_source
+#: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_detail__fund_source_id
+#: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_fund_source__name
+#: model:res.groups,name:ssi_analytic_budget.analytic_budget_fund_source_configuration_group
+msgid "Fund Source"
+msgstr ""
+
+#. module: ssi_analytic_budget
+#: model:ir.actions.act_window,name:ssi_analytic_budget.analytic_budget_fund_source_action
+#: model:ir.ui.menu,name:ssi_analytic_budget.analytic_budget_fund_source_menu
+msgid "Fund Sources"
+msgstr ""
+
+#. module: ssi_analytic_budget
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_account_analytic_account__id
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_account_analytic_line__id
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_budget__id
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_cost_summary_account__id
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_detail__id
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_detail_multiplier__id
+#: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_fund_source__id
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_realization__id
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_realization_budgeted__id
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_realization_unbudgeted__id
@@ -815,12 +835,14 @@ msgstr ""
 
 #. module: ssi_analytic_budget
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_budget__activity_exception_icon
+#: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_fund_source__activity_exception_icon
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_type__activity_exception_icon
 msgid "Icon"
 msgstr ""
 
 #. module: ssi_analytic_budget
 #: model:ir.model.fields,help:ssi_analytic_budget.field_analytic_budget_budget__activity_exception_icon
+#: model:ir.model.fields,help:ssi_analytic_budget.field_analytic_budget_fund_source__activity_exception_icon
 #: model:ir.model.fields,help:ssi_analytic_budget.field_analytic_budget_type__activity_exception_icon
 msgid "Icon to indicate an exception activity."
 msgstr ""
@@ -828,6 +850,8 @@ msgstr ""
 #. module: ssi_analytic_budget
 #: model:ir.model.fields,help:ssi_analytic_budget.field_analytic_budget_budget__message_needaction
 #: model:ir.model.fields,help:ssi_analytic_budget.field_analytic_budget_budget__message_unread
+#: model:ir.model.fields,help:ssi_analytic_budget.field_analytic_budget_fund_source__message_needaction
+#: model:ir.model.fields,help:ssi_analytic_budget.field_analytic_budget_fund_source__message_unread
 #: model:ir.model.fields,help:ssi_analytic_budget.field_analytic_budget_type__message_needaction
 #: model:ir.model.fields,help:ssi_analytic_budget.field_analytic_budget_type__message_unread
 msgid "If checked, new messages require your attention."
@@ -835,6 +859,7 @@ msgstr ""
 
 #. module: ssi_analytic_budget
 #: model:ir.model.fields,help:ssi_analytic_budget.field_analytic_budget_budget__message_has_error
+#: model:ir.model.fields,help:ssi_analytic_budget.field_analytic_budget_fund_source__message_has_error
 #: model:ir.model.fields,help:ssi_analytic_budget.field_analytic_budget_type__message_has_error
 msgid "If checked, some messages have a delivery error."
 msgstr ""
@@ -851,6 +876,7 @@ msgstr ""
 
 #. module: ssi_analytic_budget
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_budget__message_is_follower
+#: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_fund_source__message_is_follower
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_type__message_is_follower
 msgid "Is Follower"
 msgstr ""
@@ -867,6 +893,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_cost_summary_account____last_update
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_detail____last_update
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_detail_multiplier____last_update
+#: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_fund_source____last_update
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_realization____last_update
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_realization_budgeted____last_update
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_realization_unbudgeted____last_update
@@ -881,6 +908,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_budget__write_uid
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_detail__write_uid
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_detail_multiplier__write_uid
+#: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_fund_source__write_uid
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_type__write_uid
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_type_account__write_uid
 msgid "Last Updated by"
@@ -890,6 +918,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_budget__write_date
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_detail__write_date
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_detail_multiplier__write_date
+#: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_fund_source__write_date
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_type__write_date
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_type_account__write_date
 msgid "Last Updated on"
@@ -904,6 +933,7 @@ msgstr ""
 
 #. module: ssi_analytic_budget
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_budget__message_main_attachment_id
+#: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_fund_source__message_main_attachment_id
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_type__message_main_attachment_id
 msgid "Main Attachment"
 msgstr ""
@@ -917,6 +947,7 @@ msgid ""
 msgstr ""
 
 #. module: ssi_analytic_budget
+#: model:ir.model.fields,help:ssi_analytic_budget.field_analytic_budget_fund_source__active
 #: model:ir.model.fields,help:ssi_analytic_budget.field_analytic_budget_type__active
 msgid ""
 "Master data status\n"
@@ -928,6 +959,7 @@ msgid ""
 msgstr ""
 
 #. module: ssi_analytic_budget
+#: model:ir.model.fields,help:ssi_analytic_budget.field_analytic_budget_fund_source__code
 #: model:ir.model.fields,help:ssi_analytic_budget.field_analytic_budget_type__code
 msgid ""
 "Master data unique identifier.\n"
@@ -940,12 +972,14 @@ msgstr ""
 
 #. module: ssi_analytic_budget
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_budget__message_has_error
+#: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_fund_source__message_has_error
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_type__message_has_error
 msgid "Message Delivery error"
 msgstr ""
 
 #. module: ssi_analytic_budget
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_budget__message_ids
+#: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_fund_source__message_ids
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_type__message_ids
 msgid "Messages"
 msgstr ""
@@ -958,6 +992,7 @@ msgstr ""
 
 #. module: ssi_analytic_budget
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_budget__my_activity_date_deadline
+#: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_fund_source__my_activity_date_deadline
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_type__my_activity_date_deadline
 msgid "My Activity Deadline"
 msgstr ""
@@ -974,18 +1009,21 @@ msgstr ""
 
 #. module: ssi_analytic_budget
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_budget__activity_date_deadline
+#: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_fund_source__activity_date_deadline
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_type__activity_date_deadline
 msgid "Next Activity Deadline"
 msgstr ""
 
 #. module: ssi_analytic_budget
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_budget__activity_summary
+#: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_fund_source__activity_summary
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_type__activity_summary
 msgid "Next Activity Summary"
 msgstr ""
 
 #. module: ssi_analytic_budget
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_budget__activity_type_id
+#: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_fund_source__activity_type_id
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_type__activity_type_id
 msgid "Next Activity Type"
 msgstr ""
@@ -998,36 +1036,42 @@ msgstr ""
 #. module: ssi_analytic_budget
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_budget__note
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_detail__note
+#: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_fund_source__note
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_type__note
 msgid "Note"
 msgstr ""
 
 #. module: ssi_analytic_budget
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_budget__message_needaction_counter
+#: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_fund_source__message_needaction_counter
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_type__message_needaction_counter
 msgid "Number of Actions"
 msgstr ""
 
 #. module: ssi_analytic_budget
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_budget__message_has_error_counter
+#: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_fund_source__message_has_error_counter
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_type__message_has_error_counter
 msgid "Number of errors"
 msgstr ""
 
 #. module: ssi_analytic_budget
 #: model:ir.model.fields,help:ssi_analytic_budget.field_analytic_budget_budget__message_needaction_counter
+#: model:ir.model.fields,help:ssi_analytic_budget.field_analytic_budget_fund_source__message_needaction_counter
 #: model:ir.model.fields,help:ssi_analytic_budget.field_analytic_budget_type__message_needaction_counter
 msgid "Number of messages which requires an action"
 msgstr ""
 
 #. module: ssi_analytic_budget
 #: model:ir.model.fields,help:ssi_analytic_budget.field_analytic_budget_budget__message_has_error_counter
+#: model:ir.model.fields,help:ssi_analytic_budget.field_analytic_budget_fund_source__message_has_error_counter
 #: model:ir.model.fields,help:ssi_analytic_budget.field_analytic_budget_type__message_has_error_counter
 msgid "Number of messages with delivery error"
 msgstr ""
 
 #. module: ssi_analytic_budget
 #: model:ir.model.fields,help:ssi_analytic_budget.field_analytic_budget_budget__message_unread_counter
+#: model:ir.model.fields,help:ssi_analytic_budget.field_analytic_budget_fund_source__message_unread_counter
 #: model:ir.model.fields,help:ssi_analytic_budget.field_analytic_budget_type__message_unread_counter
 msgid "Number of unread messages"
 msgstr ""
@@ -1194,6 +1238,7 @@ msgstr ""
 
 #. module: ssi_analytic_budget
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_budget__activity_user_id
+#: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_fund_source__activity_user_id
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_type__activity_user_id
 msgid "Responsible User"
 msgstr ""
@@ -1261,6 +1306,11 @@ msgid "Sequence"
 msgstr ""
 
 #. module: ssi_analytic_budget
+#: model:ir.model.fields,help:ssi_analytic_budget.field_analytic_budget_detail__fund_source_id
+msgid "Source of the money planned on the line."
+msgstr ""
+
+#. module: ssi_analytic_budget
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_detail__standard_price_subtotal
 msgid "Standard Price Subtotal"
 msgstr ""
@@ -1294,17 +1344,23 @@ msgid "State"
 msgstr ""
 
 #. module: ssi_analytic_budget
-#: model_terms:ir.ui.view,arch_db:ssi_analytic_budget.res_config_settings_view_form
-msgid "State Change Constrains"
+#: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_budget__state_change_constrain_template_id
+msgid "State Change Constrain Template"
 msgstr ""
 
 #. module: ssi_analytic_budget
-#: model_terms:ir.ui.view,arch_db:ssi_analytic_budget.res_config_settings_view_form
+#: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_budget__status_check_ids
 msgid "Status Check"
 msgstr ""
 
 #. module: ssi_analytic_budget
+#: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_budget__status_check_template_id
+msgid "Status Check Template"
+msgstr ""
+
+#. module: ssi_analytic_budget
 #: model:ir.model.fields,help:ssi_analytic_budget.field_analytic_budget_budget__activity_state
+#: model:ir.model.fields,help:ssi_analytic_budget.field_analytic_budget_fund_source__activity_state
 #: model:ir.model.fields,help:ssi_analytic_budget.field_analytic_budget_type__activity_state
 msgid ""
 "Status based on activities\n"
@@ -1407,6 +1463,7 @@ msgstr ""
 
 #. module: ssi_analytic_budget
 #: model:ir.model.fields,help:ssi_analytic_budget.field_analytic_budget_budget__activity_exception_decoration
+#: model:ir.model.fields,help:ssi_analytic_budget.field_analytic_budget_fund_source__activity_exception_decoration
 #: model:ir.model.fields,help:ssi_analytic_budget.field_analytic_budget_type__activity_exception_decoration
 msgid "Type of the exception activity on record."
 msgstr ""
@@ -1455,12 +1512,14 @@ msgstr ""
 
 #. module: ssi_analytic_budget
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_budget__message_unread
+#: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_fund_source__message_unread
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_type__message_unread
 msgid "Unread Messages"
 msgstr ""
 
 #. module: ssi_analytic_budget
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_budget__message_unread_counter
+#: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_fund_source__message_unread_counter
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_type__message_unread_counter
 msgid "Unread Messages Counter"
 msgstr ""
@@ -1489,11 +1548,6 @@ msgstr ""
 #. module: ssi_analytic_budget
 #: model_terms:ir.ui.view,arch_db:ssi_analytic_budget.res_config_settings_view_form
 msgid "Use related attachment"
-msgstr ""
-
-#. module: ssi_analytic_budget
-#: model_terms:ir.ui.view,arch_db:ssi_analytic_budget.res_config_settings_view_form
-msgid "Use status check"
 msgstr ""
 
 #. module: ssi_analytic_budget
@@ -1546,12 +1600,14 @@ msgstr ""
 
 #. module: ssi_analytic_budget
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_budget__website_message_ids
+#: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_fund_source__website_message_ids
 #: model:ir.model.fields,field_description:ssi_analytic_budget.field_analytic_budget_type__website_message_ids
 msgid "Website Messages"
 msgstr ""
 
 #. module: ssi_analytic_budget
 #: model:ir.model.fields,help:ssi_analytic_budget.field_analytic_budget_budget__website_message_ids
+#: model:ir.model.fields,help:ssi_analytic_budget.field_analytic_budget_fund_source__website_message_ids
 #: model:ir.model.fields,help:ssi_analytic_budget.field_analytic_budget_type__website_message_ids
 msgid "Website communication history"
 msgstr ""
