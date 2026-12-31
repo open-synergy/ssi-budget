@@ -17,6 +17,9 @@
   `draft` to the actor's group.
 - **Config:** An active `approval.template` for this model matches this record and has
   at least one approver level.
+- **Config:** Optional: when a status check template and a state change constraint
+  template are configured for this model, every check item mapped to _Waiting for
+  Approval_ is shown as **Passed?** on the **Status Checks** tab (or has been bypassed).
 - **Access:** User is in group _Analytic Budget / User_.
 
 ## Flow
@@ -30,3 +33,6 @@
 
 - Status changes to **Waiting for Approval**.
 - Approval records are created for each approver level defined by the approval template.
+- If a mapped check item has not passed, the confirmation is rejected with an error
+  naming the item, and the budget stays in **Draft**. Correct the budget or have an
+  allowed user bypass the item, then confirm again.

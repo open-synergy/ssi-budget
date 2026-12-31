@@ -355,6 +355,12 @@ Solution: Select a product on the line
         required=True,
         default="revenue",
     )
+    fund_source_id = fields.Many2one(
+        string="Fund Source",
+        comodel_name="analytic_budget.fund_source",
+        ondelete="restrict",
+        help="Source of the money planned on the line.",
+    )
     period_id = fields.Many2one(
         string="Period",
         comodel_name="date.range",

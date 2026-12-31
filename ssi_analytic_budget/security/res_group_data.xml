@@ -16,6 +16,18 @@
         />
 </record>
 
+<record id="analytic_budget_fund_source_configuration_group" model="res.groups">
+    <field name="name">Fund Source</field>
+    <field
+            name="category_id"
+            ref="ssi_cost_accounting.cost_accounting_configurator_module_category"
+        />
+    <field
+            name="users"
+            eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"
+        />
+</record>
+
 <!-- Workflow -->
 <record id="analytic_budget_budget_viewer_group" model="res.groups">
     <field name="name">Viewer</field>

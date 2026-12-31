@@ -118,13 +118,12 @@
             </xpath>
             <xpath expr="//page[1]" position="before">
                 <page name="detail" string="Budget Details">
-                    <group name="revenue" string="Revenue" colspan="4" col="2">
+                    <group name="revenue" string="Revenue" colspan="4" col="2" />
                         <field
-                                name="detail_revenue_ids"
-                                colspan="2"
-                                nolabel="1"
-                                context="{'default_direction':'revenue', 'default_type_id': type_id, 'default_currency_id': company_currency_id}"
-                            >
+                            name="detail_revenue_ids"
+                            nolabel="1"
+                            context="{'default_direction':'revenue', 'default_type_id': type_id, 'default_currency_id': company_currency_id}"
+                        >
                             <tree>
                                 <field name="name" />
                                 <field name="direction" invisible="1" />
@@ -132,6 +131,7 @@
                                 <field name="account_id" />
                                 <field name="product_id" />
                                 <field name="period_id" />
+                                <field name="fund_source_id" />
                                 <field name="price_unit" />
                                 <field name="uom_quantity" />
                                 <field name="uom_id" />
@@ -141,61 +141,62 @@
                             <form>
                                 <group name="revenue_item_form" colspan="4" col="2">
                                     <group
-                                            name="revenue_item_form_1"
-                                            colspan="1"
-                                            col="2"
-                                        >
+                                        name="revenue_item_form_1"
+                                        colspan="1"
+                                        col="2"
+                                    >
                                         <field name="direction" invisible="1" />
                                         <field name="type_id" invisible="1" />
                                         <field
-                                                name="allowed_account_ids"
-                                                widget="many2many_tags"
-                                                invisible="1"
-                                            />
+                                            name="allowed_account_ids"
+                                            widget="many2many_tags"
+                                            invisible="1"
+                                        />
                                         <field
-                                                name="account_id"
-                                                domain="[('id','in',allowed_account_ids)]"
-                                            />
+                                            name="account_id"
+                                            domain="[('id','in',allowed_account_ids)]"
+                                        />
                                         <field
-                                                name="allowed_product_ids"
-                                                widget="many2many_tags"
-                                                invisible="1"
-                                            />
+                                            name="allowed_product_ids"
+                                            widget="many2many_tags"
+                                            invisible="1"
+                                        />
                                         <field
-                                                name="allowed_product_categ_ids"
-                                                widget="many2many_tags"
-                                                invisible="1"
-                                            />
+                                            name="allowed_product_categ_ids"
+                                            widget="many2many_tags"
+                                            invisible="1"
+                                        />
                                         <field name="product_required" invisible="1" />
                                         <field
-                                                name="product_id"
-                                                domain="['|',('id','in',allowed_product_ids),('categ_id','=',allowed_product_categ_ids)]"
-                                                attrs="{'required':[('product_required','=',True)]}"
-                                            />
+                                            name="product_id"
+                                            domain="['|',('id','in',allowed_product_ids),('categ_id','=',allowed_product_categ_ids)]"
+                                            attrs="{'required':[('product_required','=',True)]}"
+                                        />
                                         <field name="company_id" invisible="1" />
                                         <field name="period_id" />
+                                        <field name="fund_source_id" />
                                         <field name="name" />
                                     </group>
                                     <group
-                                            name="revenue_item_form_2"
-                                            colspan="1"
-                                            col="2"
-                                        >
+                                        name="revenue_item_form_2"
+                                        colspan="1"
+                                        col="2"
+                                    >
                                         <field name="currency_id" invisible="1" />
 
                                         <field
-                                                name="uom_quantity"
-                                                attrs="{'readonly': [('multiplier_ids', '!=', [])]}"
-                                            />
+                                            name="uom_quantity"
+                                            attrs="{'readonly': [('multiplier_ids', '!=', [])]}"
+                                        />
                                         <field
-                                                name="allowed_uom_ids"
-                                                widget="many2many_tags"
-                                                invisible="1"
-                                            />
+                                            name="allowed_uom_ids"
+                                            widget="many2many_tags"
+                                            invisible="1"
+                                        />
                                         <field
-                                                name="uom_id"
-                                                domain="[('id','in',allowed_uom_ids)]"
-                                            />
+                                            name="uom_id"
+                                            domain="[('id','in',allowed_uom_ids)]"
+                                        />
                                         <field name="pricelist_id" />
                                         <field name="price_unit" />
                                         <field name="price_subtotal" />
@@ -203,25 +204,25 @@
                                 </group>
                                 <notebook>
                                     <page
-                                            name="revenue_multiplier"
-                                            string="Multipliers"
-                                        >
+                                        name="revenue_multiplier"
+                                        string="Multipliers"
+                                    >
                                         <field name="multiplier_ids">
                                             <tree editable="bottom">
                                                 <field
-                                                        name="sequence"
-                                                        widget="handle"
-                                                    />
+                                                    name="sequence"
+                                                    widget="handle"
+                                                />
                                                 <field name="name" />
                                                 <field name="factor" />
                                                 <field name="uom_id" />
                                             </tree>
                                             <form>
                                                 <group
-                                                        name="revenue_multiplier_form"
-                                                        colspan="4"
-                                                        col="2"
-                                                    >
+                                                    name="revenue_multiplier_form"
+                                                    colspan="4"
+                                                    col="2"
+                                                >
                                                     <field name="sequence" />
                                                     <field name="name" />
                                                     <field name="factor" />
@@ -233,15 +234,12 @@
                                 </notebook>
                             </form>
                         </field>
-                    </group>
-                    <group name="cost" string="Cost" colspan="4" col="2">
-
+                    <group name="cost" string="Cost" colspan="4" col="2" />
                         <field
-                                name="detail_cost_ids"
-                                colspan="2"
-                                nolabel="1"
-                                context="{'default_direction':'cost', 'default_type_id': type_id, 'default_currency_id': company_currency_id}"
-                            >
+                            name="detail_cost_ids"
+                            nolabel="1"
+                            context="{'default_direction':'cost', 'default_type_id': type_id, 'default_currency_id': company_currency_id}"
+                        >
                             <tree>
                                 <field name="name" />
                                 <field name="direction" invisible="1" />
@@ -249,6 +247,7 @@
                                 <field name="account_id" />
                                 <field name="product_id" />
                                 <field name="period_id" />
+                                <field name="fund_source_id" />
                                 <field name="price_unit" />
                                 <field name="uom_quantity" />
                                 <field name="uom_id" />
@@ -261,32 +260,33 @@
                                         <field name="direction" invisible="1" />
                                         <field name="type_id" invisible="1" />
                                         <field
-                                                name="allowed_account_ids"
-                                                widget="many2many_tags"
-                                                invisible="1"
-                                            />
+                                            name="allowed_account_ids"
+                                            widget="many2many_tags"
+                                            invisible="1"
+                                        />
                                         <field
-                                                name="account_id"
-                                                domain="[('id','in',allowed_account_ids)]"
-                                            />
+                                            name="account_id"
+                                            domain="[('id','in',allowed_account_ids)]"
+                                        />
                                         <field
-                                                name="allowed_product_ids"
-                                                widget="many2many_tags"
-                                                invisible="1"
-                                            />
+                                            name="allowed_product_ids"
+                                            widget="many2many_tags"
+                                            invisible="1"
+                                        />
                                         <field
-                                                name="allowed_product_categ_ids"
-                                                widget="many2many_tags"
-                                                invisible="1"
-                                            />
+                                            name="allowed_product_categ_ids"
+                                            widget="many2many_tags"
+                                            invisible="1"
+                                        />
                                         <field name="product_required" invisible="1" />
                                         <field
-                                                name="product_id"
-                                                domain="['|',('id','in',allowed_product_ids),('categ_id','=',allowed_product_categ_ids)]"
-                                                attrs="{'required':[('product_required','=',True)]}"
-                                            />
+                                            name="product_id"
+                                            domain="['|',('id','in',allowed_product_ids),('categ_id','=',allowed_product_categ_ids)]"
+                                            attrs="{'required':[('product_required','=',True)]}"
+                                        />
                                         <field name="company_id" invisible="1" />
                                         <field name="period_id" />
+                                        <field name="fund_source_id" />
                                         <field name="name" />
                                     </group>
                                     <group name="cost_item_form_2" colspan="1" col="2">
@@ -294,18 +294,18 @@
                                         <field name="pricelist_id" />
                                         <field name="price_unit" />
                                         <field
-                                                name="uom_quantity"
-                                                attrs="{'readonly': [('multiplier_ids', '!=', [])]}"
-                                            />
+                                            name="uom_quantity"
+                                            attrs="{'readonly': [('multiplier_ids', '!=', [])]}"
+                                        />
                                         <field
-                                                name="allowed_uom_ids"
-                                                widget="many2many_tags"
-                                                invisible="1"
-                                            />
+                                            name="allowed_uom_ids"
+                                            widget="many2many_tags"
+                                            invisible="1"
+                                        />
                                         <field
-                                                name="uom_id"
-                                                domain="[('id','in',allowed_uom_ids)]"
-                                            />
+                                            name="uom_id"
+                                            domain="[('id','in',allowed_uom_ids)]"
+                                        />
                                         <field name="price_subtotal" />
                                     </group>
                                 </group>
@@ -314,19 +314,19 @@
                                         <field name="multiplier_ids">
                                             <tree editable="bottom">
                                                 <field
-                                                        name="sequence"
-                                                        widget="handle"
-                                                    />
+                                                    name="sequence"
+                                                    widget="handle"
+                                                />
                                                 <field name="name" />
                                                 <field name="factor" />
                                                 <field name="uom_id" />
                                             </tree>
                                             <form>
                                                 <group
-                                                        name="cost_multiplier_form"
-                                                        colspan="4"
-                                                        col="2"
-                                                    >
+                                                    name="cost_multiplier_form"
+                                                    colspan="4"
+                                                    col="2"
+                                                >
                                                     <field name="sequence" />
                                                     <field name="name" />
                                                     <field name="factor" />
@@ -338,7 +338,6 @@
                                 </notebook>
                             </form>
                         </field>
-                    </group>
                     <field name="summary_cost_ids">
                         <tree>
                             <field name="company_currency_id" invisible="1" />

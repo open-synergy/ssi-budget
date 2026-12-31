@@ -43,33 +43,33 @@
                                 name="allowed_revenue_account_ids"
                                 widget="many2many_tags"
                             />
-                        <field name="revenue_account_ids" nolabel="1" colspan="2">
+                    </group>
+                    <field name="revenue_account_ids" nolabel="1">
                             <tree editable="top">
                                 <field name="account_id" />
                                 <field
-                                        name="allowed_product_ids"
-                                        widget="many2many_tags"
-                                    />
+                                    name="allowed_product_ids"
+                                    widget="many2many_tags"
+                                />
                                 <field
-                                        name="allowed_product_categ_ids"
-                                        widget="many2many_tags"
-                                    />
+                                    name="allowed_product_categ_ids"
+                                    widget="many2many_tags"
+                                />
                             </tree>
                             <form>
                                 <group name="revenue_2" colspan="4" col="2">
                                     <field name="account_id" />
                                     <field
-                                            name="allowed_product_ids"
-                                            widget="many2many_tags"
-                                        />
+                                        name="allowed_product_ids"
+                                        widget="many2many_tags"
+                                    />
                                     <field
-                                            name="allowed_product_categ_ids"
-                                            widget="many2many_tags"
-                                        />
+                                        name="allowed_product_categ_ids"
+                                        widget="many2many_tags"
+                                    />
                                 </group>
                             </form>
                         </field>
-                    </group>
                 </page>
                 <page name="cost" string="Cost Settings">
                     <group name="cost_1" colspan="4" col="2">
@@ -77,33 +77,33 @@
                                 name="allowed_cost_account_ids"
                                 widget="many2many_tags"
                             />
-                        <field name="cost_account_ids" nolabel="1" colspan="2">
+                    </group>
+                    <field name="cost_account_ids" nolabel="1">
                             <tree editable="top">
                                 <field name="account_id" />
                                 <field
-                                        name="allowed_product_ids"
-                                        widget="many2many_tags"
-                                    />
+                                    name="allowed_product_ids"
+                                    widget="many2many_tags"
+                                />
                                 <field
-                                        name="allowed_product_categ_ids"
-                                        widget="many2many_tags"
-                                    />
+                                    name="allowed_product_categ_ids"
+                                    widget="many2many_tags"
+                                />
                             </tree>
                             <form>
                                 <group name="cost_2" colspan="4" col="2">
                                     <field name="account_id" />
                                     <field
-                                            name="allowed_product_ids"
-                                            widget="many2many_tags"
-                                        />
+                                        name="allowed_product_ids"
+                                        widget="many2many_tags"
+                                    />
                                     <field
-                                            name="allowed_product_categ_ids"
-                                            widget="many2many_tags"
-                                        />
+                                        name="allowed_product_categ_ids"
+                                        widget="many2many_tags"
+                                    />
                                 </group>
                             </form>
                         </field>
-                    </group>
                 </page>
             </xpath>
         </data>

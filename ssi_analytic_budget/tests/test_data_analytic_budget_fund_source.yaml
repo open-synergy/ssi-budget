@@ -1,0 +1,120 @@
+options:
+  auto_refresh: true
+
+setup:
+  steps:
+    - step: "Get expenses account type"
+      action: "ref"
+      xml_id: "account.data_account_type_expenses"
+      save_as: "acc_type"
+
+    - step: "Create cost account"
+      action: "create"
+      model: "account.account"
+      save_as: "account"
+      values:
+        name: "AB FS Account"
+        code: "XABFS001"
+        user_type_id: "REC: acc_type.id"
+
+    - step: "Create analytic account"
+      action: "create"
+      model: "account.analytic.account"
+      save_as: "analytic_account"
+      values:
+        name: "AB FS Analytic"
+
+    - step: "Create budget type"
+      action: "create"
+      model: "analytic_budget.type"
+      save_as: "budget_type"
+      values:
+        name: "AB FS Type"
+        code: "ABFS1"
+
+scenarios:
+  - name: "Fund Source - master data"
+    steps:
+      - step: "Create fund source"
+        action: "create"
+        model: "analytic_budget.fund_source"
+        save_as: "source"
+        as_user: "base.user_admin"
+        values:
+          name: "AB FS Grant"
+          code: "ABFSG"
+
+      - step: "Rename fund source"
+        action: "write"
+        target: "source"
+        as_user: "base.user_admin"
+        values:
+          name: "AB FS Grant Renamed"
+
+      - step: "Assert renamed"
+        action: "assert"
+        target: "source"
+        asserts:
+          name:
+            type: "value"
+            expected: "AB FS Grant Renamed"
+
+      - step: "Delete unused fund source"
+        action: "unlink"
+        target: "source"
+        as_user: "base.user_admin"
+
+  - name: "Fund Source - optional on budget lines and protected when used"
+    steps:
+      - step: "Create fund source"
+        action: "create"
+        model: "analytic_budget.fund_source"
+        save_as: "source"
+        values:
+          name: "AB FS Own Fund"
+          code: "ABFSO"
+
+      - step: "Create budget with and without fund source on the lines"
+        action: "create"
+        model: "analytic_budget.budget"
+        save_as: "budget"
+        as_user: "base.user_admin"
+        values:
+          type_id: "REC: budget_type.id"
+          analytic_account_id: "REC: analytic_account.id"
+          detail_ids:
+            - - 0
+              - 0
+              - name: "With source"
+                direction: "cost"
+                account_id: "REC: account.id"
+                fund_source_id: "REC: source.id"
+                price_unit: 100.0
+                uom_quantity: 1.0
+
+      - step: "Create a second budget without fund source"
+        action: "create"
+        model: "analytic_budget.budget"
+        save_as: "budget_plain"
+        as_user: "base.user_admin"
+        values:
+          type_id: "REC: budget_type.id"
+          analytic_account_id: "REC: analytic_account.id"
+          detail_ids:
+            - - 0
+              - 0
+              - name: "Without source"
+                direction: "cost"
+                account_id: "REC: account.id"
+                price_unit: 50.0
+                uom_quantity: 1.0
+
+      - step: "Find the line carrying the source"
+        action: "search"
+        model: "analytic_budget.detail"
+        domain:
+          - - fund_source_id
+            - "="
+            - "REC: source.id"
+        save_as: "source_line"
+        expect_count: 1

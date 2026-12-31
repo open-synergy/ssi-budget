@@ -35,6 +35,15 @@ To install this module, you need to:
    modules before, or together with, this module on an existing
    database.
 
+.. note::
+
+   The module depends on ``ssi_state_change_constrain_mixin``, which
+   brings the status check and state change constraint features. Install
+   it when upgrading an existing database; ``click-odoo-update`` does
+   not install a new dependency by itself. Budgets created before the
+   upgrade are only constrained after templates are configured and the
+   status check templates of those budgets are reloaded.
+
 Work Instruction
 ================
 
@@ -43,6 +52,9 @@ Work Instruction
 * `Delete Analytic Budget Type <docs/analytic_budget_type/03-delete.html>`_
 * `Deactivate Analytic Budget Type <docs/analytic_budget_type/04-deactivate.html>`_
 * `Activate Analytic Budget Type <docs/analytic_budget_type/05-activate.html>`_
+* `Create Fund Source <docs/analytic_budget_fund_source/01-create.html>`_
+* `Edit Fund Source <docs/analytic_budget_fund_source/02-edit.html>`_
+* `Delete Fund Source <docs/analytic_budget_fund_source/03-delete.html>`_
 * `Create Analytic Budget <docs/analytic_budget_budget/01-create.html>`_
 * `Edit Analytic Budget <docs/analytic_budget_budget/02-edit.html>`_
 * `Delete Analytic Budget <docs/analytic_budget_budget/03-delete.html>`_

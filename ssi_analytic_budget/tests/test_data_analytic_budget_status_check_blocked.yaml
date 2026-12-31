@@ -1,0 +1,170 @@
+options:
+  auto_refresh: true
+
+setup:
+  steps:
+    - step: "Get expenses account type"
+      action: "ref"
+      xml_id: "account.data_account_type_expenses"
+      save_as: "acc_type"
+
+    - step: "Create cost account"
+      action: "create"
+      model: "account.account"
+      save_as: "account"
+      values:
+        name: "AB SC Account"
+        code: "XABSC001"
+        user_type_id: "REC: acc_type.id"
+
+    - step: "Create analytic account"
+      action: "create"
+      model: "account.analytic.account"
+      save_as: "analytic_account"
+      values:
+        name: "AB SC Analytic"
+
+    - step: "Create budget type"
+      action: "create"
+      model: "analytic_budget.type"
+      save_as: "budget_type"
+      values:
+        name: "AB SC Type"
+        code: "ABSC1"
+
+    - step: "Create product"
+      action: "create"
+      model: "product.product"
+      save_as: "product"
+      values:
+        name: "AB SC Product"
+        type: "service"
+
+    - step: "Create pricelist with a fixed price"
+      action: "create"
+      model: "product.pricelist"
+      save_as: "pricelist"
+      values:
+        name: "AB SC Pricelist"
+        item_ids:
+          - - 0
+            - 0
+            - applied_on: "3_global"
+              compute_price: "fixed"
+              fixed_price: 1000.0
+
+scenarios:
+  - name: "Status check - price out of tolerance blocks confirm"
+    steps:
+      - step: "Get budget model"
+        action: "search"
+        model: "ir.model"
+        domain:
+          - - model
+            - "="
+            - "analytic_budget.budget"
+        save_as: "budget_model"
+        expect_count: 1
+
+      - step: "Get budget state field"
+        action: "search"
+        model: "ir.model.fields"
+        domain:
+          - - model
+            - "="
+            - "analytic_budget.budget"
+          - - name
+            - "="
+            - "state"
+        save_as: "state_field"
+        expect_count: 1
+
+      - step: "Get the confirm state value"
+        action: "search"
+        model: "ir.model.fields.selection"
+        domain:
+          - - field_id
+            - "="
+            - "REC: state_field.id"
+          - - value
+            - "="
+            - "confirm"
+        save_as: "state_confirm"
+        expect_count: 1
+
+      - step: "Create price tolerance status check item"
+        action: "create"
+        model: "status.check.item"
+        save_as: "check_item"
+        values:
+          name: "AB SC Price tolerance"
+          code: "ABSCTOL"
+          model_id: "REC: budget_model.id"
+          python_code: >-
+            result = all(abs(l.standard_price_unit_diff) <= 0.1 * l.standard_price_unit
+            for l in document.detail_ids if l.standard_price_unit)
+
+      - step: "Create status check template"
+        action: "create"
+        model: "status.check.template"
+        save_as: "check_template"
+        values:
+          name: "AB SC Check Template"
+          model_id: "REC: budget_model.id"
+          python_code: "result = True"
+          detail_ids:
+            - - 0
+              - 0
+              - status_check_item_id: "REC: check_item.id"
+
+      - step: "Create state change constrain template for confirm"
+        action: "create"
+        model: "state.change.constrain.template"
+        save_as: "constrain_template"
+        values:
+          name: "AB SC Constrain Template"
+          model_id: "REC: budget_model.id"
+          state_field_id: "REC: state_field.id"
+          status_check_template_id: "REC: check_template.id"
+          python_code: "result = True"
+          detail_ids:
+            - - 0
+              - 0
+              - state_id: "REC: state_confirm.id"
+                status_check_item_ids: "EVAL: [(6, 0, [registry['check_item'].id])]"
+
+      - step: "Create budget with a line priced 1200.0"
+        action: "create"
+        model: "analytic_budget.budget"
+        save_as: "budget"
+        as_user: "base.user_admin"
+        values:
+          type_id: "REC: budget_type.id"
+          analytic_account_id: "REC: analytic_account.id"
+          detail_ids:
+            - - 0
+              - 0
+              - name: "Line"
+                direction: "cost"
+                account_id: "REC: account.id"
+                product_id: "REC: product.id"
+                pricelist_id: "REC: pricelist.id"
+                price_unit: 1200.0
+                uom_quantity: 1.0
+
+      - step: "Confirm is rejected"
+        action: "call"
+        target: "budget"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        expect_error:
+          type: "UserError"
+          message_contains: "AB SC Price tolerance"
+
+      - step: "Budget stays in draft"
+        action: "assert"
+        target: "budget"
+        asserts:
+          state:
+            type: "value"
+            expected: "draft"

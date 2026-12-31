@@ -5,3 +5,4 @@
 from . import test_analytic_budget  # noqa: F401
 from . import test_ui_analytic_budget_budget  # noqa: F401
 from . import test_ui_analytic_budget_type  # noqa: F401
+from . import test_ui_analytic_budget_fund_source  # noqa: F401

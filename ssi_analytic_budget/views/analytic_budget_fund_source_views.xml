@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 OpenSynergy Indonesia
+     Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+<record id="analytic_budget_fund_source_view_search" model="ir.ui.view">
+    <field name="name">analytic_budget.fund_source - search</field>
+    <field name="model">analytic_budget.fund_source</field>
+    <field
+            name="inherit_id"
+            ref="ssi_master_data_mixin.mixin_master_data_view_search"
+        />
+    <field name="mode">primary</field>
+    <field name="arch" type="xml">
+        <data />
+    </field>
+</record>
+
+<record id="analytic_budget_fund_source_view_tree" model="ir.ui.view">
+    <field name="name">analytic_budget.fund_source - tree</field>
+    <field name="model">analytic_budget.fund_source</field>
+    <field name="inherit_id" ref="ssi_master_data_mixin.mixin_master_data_view_tree" />
+    <field name="mode">primary</field>
+    <field name="arch" type="xml">
+        <data />
+    </field>
+</record>
+
+<record id="analytic_budget_fund_source_view_form" model="ir.ui.view">
+    <field name="name">analytic_budget.fund_source - form</field>
+    <field name="model">analytic_budget.fund_source</field>
+    <field name="inherit_id" ref="ssi_master_data_mixin.mixin_master_data_view_form" />
+    <field name="mode">primary</field>
+    <field name="arch" type="xml">
+        <data />
+    </field>
+</record>
+
+<record id="analytic_budget_fund_source_action" model="ir.actions.act_window">
+    <field name="name">Fund Sources</field>
+    <field name="type">ir.actions.act_window</field>
+    <field name="res_model">analytic_budget.fund_source</field>
+    <field name="view_mode">tree,form</field>
+</record>
+
+<menuitem
+        id="analytic_budget_fund_source_menu"
+        name="Fund Sources"
+        parent="ssi_cost_accounting.menu_budget_configuration"
+        sequence="2"
+        action="analytic_budget_fund_source_action"
+        groups="analytic_budget_fund_source_configuration_group"
+    />
+
+</odoo>
