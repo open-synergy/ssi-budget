@@ -35,6 +35,7 @@
    - **Account** _(required)_: Select the account.
    - **Product**: Select the product. It is required when the account asks for a product
      in the budget type.
+   - **Fund Source**: Optionally select where the money of the line comes from.
    - **Period**: Optionally select a date range. Only the analytic lines dated inside
      the range are realized against the line. Leave it empty for a line without date
      limit.
@@ -50,6 +51,9 @@
 ## Post-Condition
 
 - A new Analytic Budget record is created in **Draft** status.
+- When a status check template is configured for the budget type, the **Status Checks**
+  tab lists its check items with their **Passed?** result. Without a template the tab
+  stays empty.
 - Document number is still **/** (not yet generated). It is generated when the budget
   becomes **In Progress**.
 - **Date Start** and **Date End** show the earliest start and the latest end of the

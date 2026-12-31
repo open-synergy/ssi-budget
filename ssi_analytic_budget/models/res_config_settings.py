@@ -17,12 +17,6 @@ class ResConfigSettings(models.TransientModel):
     module_ssi_analytic_budget_custom_information = fields.Boolean(
         "Analytic Budget - Custom Information",
     )
-    module_ssi_analytic_budget_status_check = fields.Boolean(
-        "Analytic Budget - Status Check",
-    )
-    module_ssi_analytic_budget_state_change_constrains = fields.Boolean(
-        "Analytic Budget - State Change Constrains",
-    )
     module_ssi_analytic_budget_qrcode = fields.Boolean(
         "Analytic Budget - QR Code",
     )

@@ -1,0 +1,118 @@
+options:
+  auto_refresh: true
+
+setup:
+  steps:
+    - step: "Get expenses account type"
+      action: "ref"
+      xml_id: "account.data_account_type_expenses"
+      save_as: "acc_type"
+
+    - step: "Create cost account"
+      action: "create"
+      model: "account.account"
+      save_as: "account"
+      values:
+        name: "AB SC Account"
+        code: "XABSC001"
+        user_type_id: "REC: acc_type.id"
+
+    - step: "Create analytic account"
+      action: "create"
+      model: "account.analytic.account"
+      save_as: "analytic_account"
+      values:
+        name: "AB SC Analytic"
+
+    - step: "Create budget type"
+      action: "create"
+      model: "analytic_budget.type"
+      save_as: "budget_type"
+      values:
+        name: "AB SC Type"
+        code: "ABSC1"
+
+    - step: "Create product"
+      action: "create"
+      model: "product.product"
+      save_as: "product"
+      values:
+        name: "AB SC Product"
+        type: "service"
+
+    - step: "Create pricelist with a fixed price"
+      action: "create"
+      model: "product.pricelist"
+      save_as: "pricelist"
+      values:
+        name: "AB SC Pricelist"
+        item_ids:
+          - - 0
+            - 0
+            - applied_on: "3_global"
+              compute_price: "fixed"
+              fixed_price: 1000.0
+
+scenarios:
+  - name: "Status check - no template keeps the workflow as before"
+    steps:
+      - step: "Create budget with a line priced 1200.0"
+        action: "create"
+        model: "analytic_budget.budget"
+        save_as: "budget"
+        as_user: "base.user_admin"
+        values:
+          type_id: "REC: budget_type.id"
+          analytic_account_id: "REC: analytic_account.id"
+          detail_ids:
+            - - 0
+              - 0
+              - name: "Line"
+                direction: "cost"
+                account_id: "REC: account.id"
+                product_id: "REC: product.id"
+                pricelist_id: "REC: pricelist.id"
+                price_unit: 1200.0
+                uom_quantity: 1.0
+
+      - step: "Assert no template was picked"
+        action: "assert"
+        target: "budget"
+        refresh: true
+        asserts:
+          status_check_template_id:
+            type: "value"
+            operator: "is_falsy"
+          state_change_constrain_template_id:
+            type: "value"
+            operator: "is_falsy"
+
+      - step: "Confirm budget"
+        action: "call"
+        target: "budget"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve budget"
+        action: "call"
+        target: "budget"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
+      - step: "Finish budget"
+        action: "call"
+        target: "budget"
+        method: "action_done"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "done"

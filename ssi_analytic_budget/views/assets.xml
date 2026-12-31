@@ -77,6 +77,18 @@
                 type="text/javascript"
                 src="/ssi_analytic_budget/static/tests/tours/analytic_budget_type_edit_tour.js"
             />
+            <script
+                type="text/javascript"
+                src="/ssi_analytic_budget/static/tests/tours/analytic_budget_fund_source_create_tour.js"
+            />
+            <script
+                type="text/javascript"
+                src="/ssi_analytic_budget/static/tests/tours/analytic_budget_fund_source_delete_tour.js"
+            />
+            <script
+                type="text/javascript"
+                src="/ssi_analytic_budget/static/tests/tours/analytic_budget_fund_source_edit_tour.js"
+            />
         </xpath>
     </template>
 </odoo>

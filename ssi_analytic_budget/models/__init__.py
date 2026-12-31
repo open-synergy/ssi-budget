@@ -5,6 +5,7 @@
 from . import (
     analytic_budget_type,
     analytic_budget_type_account,
+    analytic_budget_fund_source,
     analytic_budget_budget,
     analytic_budget_realization,
     analytic_budget_detail,

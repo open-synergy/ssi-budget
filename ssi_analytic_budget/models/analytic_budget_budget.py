@@ -30,6 +30,8 @@ class AnalyticBudgetBudget(models.Model):
         "mixin.transaction_cancel",
         "mixin.transaction_terminate",
         "mixin.company_currency",
+        "mixin.state_change_constrain",
+        "mixin.status_check",
     ]
     _description = "Analytic Budget"
 
@@ -41,6 +43,12 @@ class AnalyticBudgetBudget(models.Model):
 
     # Attributes related to add element on view automatically
     _automatically_insert_view_element = True
+
+    # Status check attribute
+    _status_check_create_page = True
+    _status_check_include_fields = [
+        "type_id",
+    ]
 
     # Attributes related to add element on form view automatically
     _automatically_insert_multiple_approval_page = True
@@ -635,6 +643,19 @@ class AnalyticBudgetBudget(models.Model):
         self.exclude_account_ids = False
         if self.type_id:
             self.exclude_account_ids = self.type_id.exclude_account_ids
+
+    @api.onchange(
+        "type_id",
+    )
+    def onchange_status_check_template_id(self):
+        """Preview the status check template picked for the budget type.
+
+        Creating and writing the record already select the template
+        through ``mixin.status_check``; this only shows it on the form.
+        """
+        self.status_check_template_id = False
+        if self.type_id:
+            self.status_check_template_id = self._get_template_status_check()
 
     @api.onchange(
         "analytic_account_id",

@@ -696,6 +696,10 @@ scenarios:
           amount_realized:
             type: value
             expected: 200.0
+          display_name:
+            type: value
+            operator: "contains"
+            expected: "REC: acc_a.code"
   - name: Duplicate and overlapping lines are rejected
     steps:
       - step: Get expenses account type
