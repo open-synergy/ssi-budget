@@ -114,14 +114,33 @@
             </xpath>
             <xpath expr="//page[1]" position="before">
                 <page name="detail" string="Budget Details">
-                    <group name="detail" colspan="4" col="2">
-                        <field
-                                name="detail_ids"
-                                colspan="2"
-                                nolabel="1"
-                                context="{'default_type_id': type_id}"
-                            >
-                            <tree>
+                    <group name="detail" colspan="4" col="2" />
+                    <field
+                            name="detail_ids"
+                            nolabel="1"
+                            context="{'default_type_id': type_id}"
+                        >
+                        <tree>
+                            <field name="company_currency_id" invisible="1" />
+                            <field name="allowed_account_ids" invisible="1" />
+                            <field
+                                    name="account_id"
+                                    domain="[('id', 'in', allowed_account_ids)]"
+                                />
+                            <field name="direction" />
+                            <field name="amount" />
+                            <field
+                                    name="amount_allocated"
+                                    attrs="{'column_invisible': [('parent.periodicity', '!=', 'yearly')]}"
+                                />
+                            <field
+                                    name="amount_unallocated"
+                                    attrs="{'column_invisible': [('parent.periodicity', '!=', 'yearly')]}"
+                                />
+                        </tree>
+                        <form>
+                            <group name="detail_form" colspan="4" col="2">
+                                <field name="type_id" invisible="1" />
                                 <field name="company_currency_id" invisible="1" />
                                 <field name="allowed_account_ids" invisible="1" />
                                 <field
@@ -130,44 +149,22 @@
                                     />
                                 <field name="direction" />
                                 <field name="amount" />
-                                <field
-                                        name="amount_allocated"
-                                        attrs="{'column_invisible': [('parent.periodicity', '!=', 'yearly')]}"
-                                    />
-                                <field
-                                        name="amount_unallocated"
-                                        attrs="{'column_invisible': [('parent.periodicity', '!=', 'yearly')]}"
-                                    />
-                            </tree>
-                            <form>
-                                <group name="detail_form" colspan="4" col="2">
-                                    <field name="type_id" invisible="1" />
-                                    <field name="company_currency_id" invisible="1" />
-                                    <field name="allowed_account_ids" invisible="1" />
-                                    <field
-                                            name="account_id"
-                                            domain="[('id', 'in', allowed_account_ids)]"
-                                        />
-                                    <field name="direction" />
-                                    <field name="amount" />
-                                </group>
-                            </form>
-                        </field>
-                    </group>
-                    <group name="detail_1" colspan="4" col="2" string="Summary">
-                        <field name="detail_summary_ids" colspan="2" nolabel="1">
-                            <tree>
+                            </group>
+                        </form>
+                    </field>
+                    <group name="detail_1" colspan="4" col="2" string="Summary" />
+                    <field name="detail_summary_ids" nolabel="1">
+                        <tree>
+                            <field name="account_id" />
+                            <field name="amount" />
+                        </tree>
+                        <form>
+                            <group name="detail_summary_form" colspan="4" col="2">
                                 <field name="account_id" />
                                 <field name="amount" />
-                            </tree>
-                            <form>
-                                <group name="detail_summary_form" colspan="4" col="2">
-                                    <field name="account_id" />
-                                    <field name="amount" />
-                                </group>
-                            </form>
-                        </field>
-                    </group>
+                            </group>
+                        </form>
+                    </field>
                     <group name="detail_3" colspan="4" col="2">
                         <group name="detail_3_revenue" colspan="1" col="2">
                             <field name="amount_planned_revenue" />
@@ -219,73 +216,66 @@
                     </field>
                 </page>
                 <page name="move_line" string="Realization">
-                    <group name="move_line_1" colspan="4" col="2" string="Items">
-                        <field name="move_line_ids" nolabel="1">
-                            <tree>
-                                <field name="move_id" />
-                                <field name="account_id" />
-                                <field name="journal_id" />
-                                <field name="amount" />
-                            </tree>
-                            <form>
-                                <group name="move_line_form" colspan="4" col="2">
-                                    <group name="move_line_form_1" colspan="1" col="2">
-                                        <field name="move_id" />
-                                        <field name="account_id" />
-                                    </group>
-                                    <group name="move_line_form_2" colspan="1" col="2">
-                                        <field name="journal_id" />
-                                        <field name="amount" />
-                                    </group>
-                                </group>
-                            </form>
-                        </field>
-                    </group>
-                    <group name="move_line_2" colspan="4" col="2" string="Summary">
-                        <field name="move_line_summary_ids" nolabel="1">
-                            <tree>
-                                <field name="account_id" />
-                                <field name="amount" />
-                            </tree>
-                            <form>
-                                <group
-                                        name="move_line_summary_form"
-                                        colspan="4"
-                                        col="2"
-                                    >
+                    <group name="move_line_1" colspan="4" col="2" string="Items" />
+                    <field name="move_line_ids" nolabel="1">
+                        <tree>
+                            <field name="move_id" />
+                            <field name="account_id" />
+                            <field name="journal_id" />
+                            <field name="amount" />
+                        </tree>
+                        <form>
+                            <group name="move_line_form" colspan="4" col="2">
+                                <group name="move_line_form_1" colspan="1" col="2">
+                                    <field name="move_id" />
                                     <field name="account_id" />
+                                </group>
+                                <group name="move_line_form_2" colspan="1" col="2">
+                                    <field name="journal_id" />
                                     <field name="amount" />
                                 </group>
-                            </form>
-                        </field>
-                    </group>
+                            </group>
+                        </form>
+                    </field>
+                    <group name="move_line_2" colspan="4" col="2" string="Summary" />
+                    <field name="move_line_summary_ids" nolabel="1">
+                        <tree>
+                            <field name="account_id" />
+                            <field name="amount" />
+                        </tree>
+                        <form>
+                            <group name="move_line_summary_form" colspan="4" col="2">
+                                <field name="account_id" />
+                                <field name="amount" />
+                            </group>
+                        </form>
+                    </field>
                 </page>
                 <page name="summary" string="Summary">
-                    <group name="summary_1" colspan="4" col="2">
-                        <field name="summary_ids" nolabel="1">
-                            <tree>
-                                <field name="currency_id" invisible="1" />
-                                <field name="account_id" />
-                                <field name="direction" />
-                                <field name="amount_planned" />
-                                <field name="amount_realized" />
-                                <field name="amount_diff" />
-                            </tree>
-                            <form>
-                                <group name="summary_form" colspan="4" col="2">
-                                    <group name="summary_form_1" colspan="1" col="2">
-                                        <field name="currency_id" invisible="1" />
-                                        <field name="account_id" />
-                                    </group>
-                                    <group name="summary_form_2" colspan="1" col="2">
-                                        <field name="amount_planned" />
-                                        <field name="amount_realized" />
-                                        <field name="amount_diff" />
-                                    </group>
+                    <group name="summary_1" colspan="4" col="2" />
+                    <field name="summary_ids" nolabel="1">
+                        <tree>
+                            <field name="currency_id" invisible="1" />
+                            <field name="account_id" />
+                            <field name="direction" />
+                            <field name="amount_planned" />
+                            <field name="amount_realized" />
+                            <field name="amount_diff" />
+                        </tree>
+                        <form>
+                            <group name="summary_form" colspan="4" col="2">
+                                <group name="summary_form_1" colspan="1" col="2">
+                                    <field name="currency_id" invisible="1" />
+                                    <field name="account_id" />
                                 </group>
-                            </form>
-                        </field>
-                    </group>
+                                <group name="summary_form_2" colspan="1" col="2">
+                                    <field name="amount_planned" />
+                                    <field name="amount_realized" />
+                                    <field name="amount_diff" />
+                                </group>
+                            </group>
+                        </form>
+                    </field>
                 </page>
             </xpath>
         </data>

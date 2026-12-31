@@ -97,6 +97,31 @@ class TestFinancialBudgetDetail(YamlTransactionCase):
             }
         )
 
+    def test_name_get(self):
+        """Label a budget line with its budget and account.
+
+        Pure Python, trigger P1 (L-01): ``name_get()`` is a method
+        return value, which ``action: call`` drops.
+        """
+        detail = self._create_detail()
+        expected = "%s - %s" % (
+            detail.budget_id.name or "/",
+            detail.account_id.display_name,
+        )
+        self.assertEqual(detail.name_get(), [(detail.id, expected)])
+
+    def test_name_search(self):
+        """Find a budget line by account code and reject unknown text.
+
+        Pure Python, trigger P1 (L-01): ``name_search()`` is a method
+        return value, which ``action: call`` drops.
+        """
+        detail = self._create_detail()
+        model = self.env["financial_budget.detail"]
+        found = [row[0] for row in model.name_search("MIGFBA")]
+        self.assertIn(detail.id, found)
+        self.assertEqual(model.name_search("zzq-no-such-budget-line"), [])
+
     def _columns(self):
         """Return the existing column names of the detail table.
 

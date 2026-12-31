@@ -2,7 +2,8 @@
 # Copyright 2022 PT. Simetri Sinergi Indonesia
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
-from odoo import fields, models, tools
+from odoo import api, fields, models, tools
+from odoo.osv import expression
 
 
 class FinancialBudgetAccount(models.Model):
@@ -24,6 +25,60 @@ class FinancialBudgetAccount(models.Model):
         string="Account",
         comodel_name="account.account",
     )
+
+    def name_get(self):
+        """Label each record with budget and account.
+
+        Empty parts are shown as ``/``.
+
+        :return: list of ``(id, name)`` pairs
+        :rtype: list
+        """
+        result = []
+        for record in self:
+            name = "%s - %s" % (
+                record.budget_id.name or "/",
+                record.account_id.display_name or "/",
+            )
+            result.append((record.id, name))
+        return result
+
+    @api.model
+    def _name_search(
+        self, name, args=None, operator="ilike", limit=100, name_get_uid=None
+    ):
+        """Search by budget or account.
+
+        An empty name or a negative operator falls back to the default
+        search.
+
+        :param name: text typed by the user
+        :param args: additional domain restricting the result
+        :param operator: comparison operator applied to the text
+        :param limit: maximum number of records returned
+        :param name_get_uid: user used to check the access rights
+        :return: ids of the matching records
+        """
+        if not name or operator in expression.NEGATIVE_TERM_OPERATORS:
+            return super()._name_search(
+                name,
+                args=args,
+                operator=operator,
+                limit=limit,
+                name_get_uid=name_get_uid,
+            )
+        domain = [
+            "|",
+            "|",
+            ("budget_id.name", operator, name),
+            ("account_id.code", operator, name),
+            ("account_id.name", operator, name),
+        ]
+        return self._search(
+            expression.AND([domain, args or []]),
+            limit=limit,
+            access_rights_uid=name_get_uid,
+        )
 
     def _select(self):
         """Return the SELECT clause of the view query.
