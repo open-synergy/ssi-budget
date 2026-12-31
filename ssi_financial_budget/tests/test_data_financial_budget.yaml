@@ -878,6 +878,10 @@ scenarios:
         action: "assert"
         target: "line_r"
         asserts:
+          display_name:
+            type: "value"
+            operator: "contains"
+            expected: "REC: account_r.code"
           direction:
             type: "value"
             expected: "revenue"
