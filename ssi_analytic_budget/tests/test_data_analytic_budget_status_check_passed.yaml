@@ -151,6 +151,11 @@ scenarios:
                 pricelist_id: "REC: pricelist.id"
                 price_unit: 1050.0
                 uom_quantity: 1.0
+
+      - step: "Force a fresh read so the status check lines are visible"
+        action: "assert"
+        target: "budget"
+        refresh: true
         asserts:
           status_check_template_id:
             type: "m2o"

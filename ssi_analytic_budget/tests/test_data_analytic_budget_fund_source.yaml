@@ -1,37 +1,6 @@
 options:
   auto_refresh: true
 
-setup:
-  steps:
-    - step: "Get expenses account type"
-      action: "ref"
-      xml_id: "account.data_account_type_expenses"
-      save_as: "acc_type"
-
-    - step: "Create cost account"
-      action: "create"
-      model: "account.account"
-      save_as: "account"
-      values:
-        name: "AB FS Account"
-        code: "XABFS001"
-        user_type_id: "REC: acc_type.id"
-
-    - step: "Create analytic account"
-      action: "create"
-      model: "account.analytic.account"
-      save_as: "analytic_account"
-      values:
-        name: "AB FS Analytic"
-
-    - step: "Create budget type"
-      action: "create"
-      model: "analytic_budget.type"
-      save_as: "budget_type"
-      values:
-        name: "AB FS Type"
-        code: "ABFS1"
-
 scenarios:
   - name: "Fund Source - master data"
     steps:
@@ -66,6 +35,35 @@ scenarios:
 
   - name: "Fund Source - optional on budget lines and protected when used"
     steps:
+      - step: "Get expenses account type"
+        action: "ref"
+        xml_id: "account.data_account_type_expenses"
+        save_as: "acc_type"
+
+      - step: "Create cost account"
+        action: "create"
+        model: "account.account"
+        save_as: "account"
+        values:
+          name: "AB FS Account"
+          code: "XABFS001"
+          user_type_id: "REC: acc_type.id"
+
+      - step: "Create analytic account"
+        action: "create"
+        model: "account.analytic.account"
+        save_as: "analytic_account"
+        values:
+          name: "AB FS Analytic"
+
+      - step: "Create budget type"
+        action: "create"
+        model: "analytic_budget.type"
+        save_as: "budget_type"
+        values:
+          name: "AB FS Type"
+          code: "ABFS1"
+
       - step: "Create fund source"
         action: "create"
         model: "analytic_budget.fund_source"

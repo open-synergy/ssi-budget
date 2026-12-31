@@ -152,6 +152,19 @@ scenarios:
                 price_unit: 1200.0
                 uom_quantity: 1.0
 
+      - step: "Force a fresh read so the status check lines are visible"
+        action: "assert"
+        target: "budget"
+        refresh: true
+        asserts:
+          state_change_constrain_template_id:
+            type: "m2o"
+            expected: "REC: constrain_template"
+          status_check_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 1
+
       - step: "Confirm is rejected"
         action: "call"
         target: "budget"

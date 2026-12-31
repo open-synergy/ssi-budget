@@ -74,6 +74,11 @@ scenarios:
                 pricelist_id: "REC: pricelist.id"
                 price_unit: 1200.0
                 uom_quantity: 1.0
+
+      - step: "Assert no template was picked"
+        action: "assert"
+        target: "budget"
+        refresh: true
         asserts:
           status_check_template_id:
             type: "value"
